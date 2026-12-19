@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { PageHero, Split } from "@/components/Ui";
+import { PageHero } from "@/components/ui/PageHero";
+import { Split } from "@/components/ui/Split";
 import { keywords, lab, researchAreas } from "@/data/profile";
 
 export const metadata: Metadata = { title: "Research" };

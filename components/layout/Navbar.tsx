@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/data/profile";
 import { Logo } from "./Logo";
-import { Close, Menu, Moon, Sun } from "./Icons";
+import { Close, Menu, Moon, Sun } from "@/components/ui/Icons";
 
 function ThemeToggle() {
   const toggle = () => {
@@ -38,10 +38,10 @@ export function Navbar() {
   useEffect(() => setOpen(false), [path]);
 
   return (
-    <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
-      <div className="container nav__bar">
+    <header className={`nav ${scrolled || open ? "is-solid" : ""}`}>
+      <div className="container nav__row">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <Logo size={50} />
+          <Logo size={52} />
           <span className="brand__name">{site.name}</span>
         </Link>
 

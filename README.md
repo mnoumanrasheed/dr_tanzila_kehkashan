@@ -2,7 +2,7 @@
 
 Editorial portfolio site built with **Next.js (App Router) + TypeScript**. Pages: Home, About (with academic service), Research (with the lab), Publications, Teaching (with GitHub material), Contact. Light and dark themes.
 
-Hero photos are in `public/images/` (from Unsplash; replace with real photos of the university or lab when available).
+Hero photos are in `public/images/photos/` (from Unsplash; replace with real photos of the university or lab when available).
 
 ## Run
 
@@ -28,18 +28,35 @@ Before going live, change:
 | `photo` | Put an image in `public/images/` and set `"/images/name.jpg"` once she has agreed. Until then a site shows no portrait. |
 | `showEmail` | Her Gmail address came from a public GitHub README. Set to `true` only after approval. |
 
+## Folder structure
+
+```
+app/                 pages (App Router), icons, social card
+components/
+  layout/            Navbar, Footer, Logo
+  home/              one file per home page section
+  ui/                PageHero, Split, TextLink, Icons
+  motion/            Reveal, ScrollText, Parallax
+  timeline/          Journey
+  publications/      list and filter
+  teaching/          course tabs
+  contact/           contact section and form
+data/profile.ts      all content
+styles/              CSS, one file per area (loaded by app/globals.css)
+public/brand/        logo colourways
+public/images/       photos/ and research/
+assets/logo.png      original logo artwork
+```
+
 ## Brand assets
 
-- Source logo: `logo.png` in the root folder
-- Site copies: `public/logo.png`, `public/logo-light.png` (for dark backgrounds), `public/logo-512.png`
 - Favicon: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`
 - Social share image: `app/opengraph-image.png`
-- Colours and fonts: top of `app/globals.css`
+- Colours and fonts: top of `styles/base.css`
 
 ## Content notes (from the source dossier)
 
-- Counts on the home page (12 / 8 / 29 / 15) are the **listing counts on the UOL faculty page**, not verified career totals.
-- Service roles are shown **without dates**, because several university dates are reversed or same-day.
+- - Service roles are shown **without dates**, because several university dates are reversed or same-day.
 - UTM certificates are shown as **training**, not awards.
 - No experience total ("13 years" vs "nearly two decades") is claimed.
 - Publications without a confirmed DOI show "Faculty list" instead of a link. CADSNet's DOI was incomplete in the source, so it has no link.

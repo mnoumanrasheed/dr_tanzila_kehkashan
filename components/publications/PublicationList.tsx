@@ -1,5 +1,5 @@
 import type { Publication } from "@/data/profile";
-import { ArrowUpRight } from "./Icons";
+import { ArrowUpRight } from "@/components/ui/Icons";
 
 export function PublicationList({ items }: { items: Publication[] }) {
   return (

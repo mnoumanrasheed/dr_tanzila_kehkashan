@@ -1,6 +1,11 @@
 import type { Metadata } from "next";
-import { Journey, Parallax, Reveal } from "@/components/Live";
-import { PageHero, Split, TextLink } from "@/components/Ui";
+import Image from "next/image";
+import { Journey } from "@/components/timeline/Journey";
+import { Parallax } from "@/components/motion/Parallax";
+import { Reveal } from "@/components/motion/Reveal";
+import { PageHero } from "@/components/ui/PageHero";
+import { Split } from "@/components/ui/Split";
+import { TextLink } from "@/components/ui/TextLink";
 import { about, service, site, training } from "@/data/profile";
 
 export const metadata: Metadata = { title: "About" };
@@ -14,10 +19,9 @@ export default function Page() {
         <Reveal className="container bio">
           <div className="bio__media">
             {site.photo ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img src={site.photo} alt={site.name} />
+              <Image src={site.photo} alt={site.name} fill sizes="(max-width: 860px) 100vw, 45vw" />
             ) : (
-              <Parallax src="/images/publications.jpg" sizes="(max-width: 860px) 100vw, 45vw" />
+              <Parallax src="/images/photos/publications.jpg" sizes="(max-width: 860px) 100vw, 45vw" />
             )}
           </div>
           <div>

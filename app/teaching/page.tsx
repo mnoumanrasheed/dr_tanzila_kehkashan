@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { Courses } from "@/components/Courses";
-import { ArrowUpRight } from "@/components/Icons";
-import { PageHero, Split } from "@/components/Ui";
+import { Courses } from "@/components/teaching/Courses";
+import { ArrowUpRight } from "@/components/ui/Icons";
+import { PageHero } from "@/components/ui/PageHero";
+import { Split } from "@/components/ui/Split";
 import { repos, supervision } from "@/data/profile";
 
 export const metadata: Metadata = { title: "Teaching" };

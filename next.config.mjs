@@ -3,6 +3,7 @@ const nextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
   devIndicators: false,
+  agentRules: false,
   // Pages that were merged into others keep working.
   async redirects() {
     return [

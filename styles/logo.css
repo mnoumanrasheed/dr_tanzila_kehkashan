@@ -1,0 +1,10 @@
+/* ───────────── Logo colourways ───────────── */
+.logo { display: inline-block; flex: none; }
+.logo img { display: block; width: 100%; height: 100%; }
+.logo .logo__light, [data-theme="dark"] .logo .logo__dark { display: none; }
+[data-theme="dark"] .logo .logo__light { display: block; }
+
+#lab, #service, #code { scroll-margin-top: 90px; }
+/* over the clear navbar the light colourway is used */
+.nav:not(.is-solid) .logo .logo__dark { display: none; }
+.nav:not(.is-solid) .logo .logo__light { display: block; }

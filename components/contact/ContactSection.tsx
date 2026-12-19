@@ -1,7 +1,7 @@
 import { links, site } from "@/data/profile";
 import { ContactForm } from "./ContactForm";
-import { ArrowUpRight } from "./Icons";
-import { Reveal } from "./Live";
+import { ArrowUpRight } from "@/components/ui/Icons";
+import { Reveal } from "@/components/motion/Reveal";
 
 export function ContactSection() {
   return (

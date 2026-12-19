@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { Publications } from "@/components/Publications";
-import { PageHero } from "@/components/Ui";
+import { Publications } from "@/components/publications/PublicationFilter";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = { title: "Publications" };
 

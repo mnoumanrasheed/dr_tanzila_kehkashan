@@ -1,7 +1,34 @@
-node_modules
-.next
-out
+# dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+build/
 next-env.d.ts
 *.tsbuildinfo
+.vercel/
+
+# environment secrets
+.env
 .env*.local
+
+# logs
+*.log
+npm-debug.log*
+
+# tests
+coverage/
+
+# editors and operating system
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
+
+# local archives and backups
+*.zip
+
+# AI tool files
+.claude/settings.local.json
+AGENTS.md

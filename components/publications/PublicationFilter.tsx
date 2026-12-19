@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { publications } from "@/data/profile";
-import { Search } from "./Icons";
+import { Search } from "@/components/ui/Icons";
 import { PublicationList } from "./PublicationList";
 
 const tabs = [

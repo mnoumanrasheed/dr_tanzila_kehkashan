@@ -1,0 +1,14 @@
+/* ───────────── Lists ───────────── */
+.index li, .pub, .columns li { border-top: 1px solid var(--line); }
+.index li { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px 32px; padding: 28px 0; }
+.index li p { color: var(--text); font-size: 15px; }
+.index h3 a:hover { color: var(--accent); }
+.index h3 { overflow-wrap: anywhere; }
+.index, .pubs { border-bottom: 1px solid var(--line); }
+.columns { display: grid; grid-template-columns: 1fr 1fr; column-gap: 32px; }
+.columns--one { grid-template-columns: 1fr; }
+.columns li { display: flex; justify-content: space-between; gap: 12px; padding: 14px 0; }
+.columns li span { color: var(--mute); font-size: 13px; white-space: nowrap; }
+@media (max-width: 620px) {
+  .index li, .columns { grid-template-columns: 1fr; }
+}

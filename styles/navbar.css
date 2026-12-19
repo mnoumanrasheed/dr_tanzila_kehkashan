@@ -1,0 +1,47 @@
+/* ───────────── Navbar: clear over the hero, solid once scrolled ───────────── */
+.nav {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  transition: background 0.35s, color 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+.nav.is-solid { background: var(--bg); color: var(--ink); border-color: var(--line); box-shadow: 0 14px 34px -26px rgba(10, 16, 34, 0.45); }
+.nav__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 82px; }
+.brand { display: inline-flex; align-items: center; gap: 12px; }
+.brand__name { font-family: var(--serif); font-size: 19px; white-space: nowrap; }
+.nav__links { display: flex; align-items: center; gap: 34px; margin-left: auto; }
+.nav__link { position: relative; font-size: 14px; letter-spacing: 0.02em; padding: 8px 0; }
+.nav__link::after { content: ""; position: absolute; inset: auto 0 0; height: 1px; background: #c9a06a; transform: scaleX(0); transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+.nav__link:hover::after, .nav__link[aria-current="page"]::after { transform: scaleX(1); }
+.nav__link--cta { padding: 9px 22px; border: 1px solid #c9a06a; border-radius: 3px; transition: background 0.3s, color 0.3s; }
+.nav__link--cta::after { display: none; }
+.nav__link--cta:hover, .nav__link--cta[aria-current="page"] { background: #c9a06a; color: #0a1022; }
+.nav__tools { display: flex; gap: 2px; }
+.nav__icon { width: 40px; height: 40px; display: grid; place-items: center; }
+.only-dark, [data-theme="dark"] .only-light { display: none; }
+[data-theme="dark"] .only-dark { display: block; }
+.burger { display: none; }
+@media (max-width: 900px) {
+  .burger { display: grid; }
+  .nav__tools { margin-left: auto; }
+  .nav__links {
+    display: none;
+    position: fixed;
+    inset: 83px 0 0;
+    padding: 12px 24px 40px;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    overflow-y: auto;
+    background: var(--bg);
+    color: var(--ink);
+  }
+  .nav__links.is-open { display: flex; }
+  .nav__link { font: 26px var(--serif); padding: 14px 0; border-bottom: 1px solid var(--line); }
+  .nav__link::after { display: none; }
+  .nav__link[aria-current="page"] { color: var(--accent); }
+  .nav__link--cta { margin-top: 20px; padding: 12px; text-align: center; font: 500 16px var(--sans); border: 1px solid #c9a06a; }
+}
+@media (max-width: 420px) { .brand__name { font-size: 15px; } }

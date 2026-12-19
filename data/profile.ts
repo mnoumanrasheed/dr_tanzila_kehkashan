@@ -59,14 +59,6 @@ export const keywords = [
   "Data-Efficient Learning",
 ];
 
-/** Counts are the listing counts on the UOL faculty page – not career totals. */
-export const stats = [
-  { value: 12, label: "Research articles", note: "UOL-listed" },
-  { value: 8, label: "Conference papers", note: "UOL-listed" },
-  { value: 29, label: "Courses taught", note: "UOL-listed" },
-  { value: 15, label: "Master’s theses supervised", note: "UOL-listed" },
-];
-
 export const about = {
   paragraphs: [
     "Dr. Tanzila Kehkashan is a computer science academic at the University of Lahore, Sargodha, and the founder and head of the VLCMatrix Research Lab. She earned a PhD from Universiti Teknologi Malaysia in 2024 and an MSCS from the University of Central Punjab in 2006.",

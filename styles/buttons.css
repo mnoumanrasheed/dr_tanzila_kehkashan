@@ -1,0 +1,28 @@
+/* ───────────── Buttons and links ───────────── */
+.btn {
+  display: inline-block;
+  position: relative;
+  padding: 13px 26px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: background 0.2s, color 0.2s, opacity 0.2s;
+}
+.btn--light { background: #fff; color: #14213d; }
+.btn--light:hover { background: #e6c9a6; }
+.btn--line { border-color: rgba(255, 255, 255, 0.6); color: #fff; }
+.btn--line:hover { background: rgba(255, 255, 255, 0.14); }
+.btn--dark { background: var(--ink); color: var(--bg); }
+.btn--dark:hover { opacity: 0.86; }
+.tlink {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 26px;
+  font-size: 14px;
+  font-weight: 600;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 2px;
+}
+.tlink:hover { color: var(--accent); border-color: var(--accent); }

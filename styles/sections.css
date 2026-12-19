@@ -1,0 +1,11 @@
+/* ───────────── Sections ───────────── */
+.section { padding-block: clamp(64px, 9vw, 120px); }
+.section--soft { background: var(--soft); }
+.split { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 7vw, 110px); }
+.split__head { position: sticky; top: 120px; align-self: start; }
+.split__head .lead { margin-top: 16px; }
+@media (max-width: 860px) { .split__head { position: static; } }
+.statement { font-family: var(--serif); font-size: clamp(21px, 2.3vw, 27px); line-height: 1.5; margin-bottom: 24px; }
+.lead + .lead { margin-top: 18px; }
+.row-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 40px; }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
