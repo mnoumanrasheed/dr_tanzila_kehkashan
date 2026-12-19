@@ -1,6 +1,6 @@
 # Dr. Tanzila Kehkashan — Portfolio
 
-Editorial portfolio site built with **Next.js (App Router) + TypeScript**. Pages: Home, About, Research, Publications, Lab, Teaching, Service, Resources, Contact. Light and dark themes.
+Editorial portfolio site built with **Next.js (App Router) + TypeScript**. Pages: Home, About (with academic service), Research (with the lab), Publications, Teaching (with GitHub material), Contact. Light and dark themes.
 
 Hero photos are in `public/images/` (from Unsplash; replace with real photos of the university or lab when available).
 
@@ -30,10 +30,10 @@ Before going live, change:
 
 ## Brand assets
 
-- Logo component: `components/Logo.tsx` (TK monogram on white)
-- Favicon: `app/icon.svg` and `app/favicon.ico`; Apple icon: `app/apple-icon.tsx`
-- Social share image: `app/opengraph-image.tsx`
-- PNG logo: `public/logo-512.png`
+- Source logo: `logo.png` in the root folder
+- Site copies: `public/logo.png`, `public/logo-light.png` (for dark backgrounds), `public/logo-512.png`
+- Favicon: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`
+- Social share image: `app/opengraph-image.png`
 - Colours and fonts: top of `app/globals.css`
 
 ## Content notes (from the source dossier)

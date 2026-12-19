@@ -8,7 +8,7 @@ export function Footer() {
       <div className="container footer__grid">
         <div>
           <Link href="/" className="brand">
-            <Logo size={38} />
+            <Logo size={64} />
             <span className="brand__name">{site.name}</span>
           </Link>
           <p>

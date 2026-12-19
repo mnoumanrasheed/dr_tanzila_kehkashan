@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Journey, Parallax, Reveal, ScrollText } from "@/components/Live";
-import { PageHero, TextLink } from "@/components/Ui";
-import { about, site } from "@/data/profile";
+import { Journey, Parallax, Reveal } from "@/components/Live";
+import { PageHero, Split, TextLink } from "@/components/Ui";
+import { about, service, site, training } from "@/data/profile";
 
 export const metadata: Metadata = { title: "About" };
 
@@ -49,12 +49,22 @@ export default function Page() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <ScrollText text="Alongside research, the work is teaching, supervising postgraduate students and looking after academic quality." />
-          <TextLink href="/teaching">Teaching and supervision</TextLink>
-        </div>
-      </section>
+      <div id="service">
+        <Split title="Academic service" text="Committees, coordination and student-facing roles.">
+          <ul className="columns columns--one">
+            {service.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </Split>
+        <Split soft title="Professional development" text="Certificates from Universiti Teknologi Malaysia, 2021.">
+          <ul className="columns columns--one">
+            {training.map((s) => (
+              <li key={s}>{s}</li>
+            ))}
+          </ul>
+        </Split>
+      </div>
     </>
   );
 }

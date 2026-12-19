@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { Courses } from "@/components/Courses";
+import { ArrowUpRight } from "@/components/Icons";
 import { PageHero, Split } from "@/components/Ui";
-import { supervision } from "@/data/profile";
+import { repos, supervision } from "@/data/profile";
 
 export const metadata: Metadata = { title: "Teaching" };
 
 export default function Page() {
   return (
     <>
-      <PageHero image="teaching" title="Courses and supervision" text="Undergraduate and graduate teaching, from programming fundamentals to deep learning." />
-      <Split title="Taught at university level">
+      <PageHero image="teaching" title="Teaching" text="Courses, thesis supervision and open course material." />
+      <Split title="Courses taught">
         <Courses />
       </Split>
       <Split soft title="Master’s theses" text="Postgraduate students supervised at the University of Lahore.">
@@ -22,6 +23,22 @@ export default function Page() {
           ))}
         </ul>
       </Split>
+      <div id="code">
+        <Split title="Code and course material" text="Public repositories on GitHub.">
+          <ul className="index">
+            {repos.map((r) => (
+              <li key={r.name}>
+                <h3>
+                  <a href={r.url} target="_blank" rel="noopener noreferrer">
+                    {r.name} <ArrowUpRight width={16} height={16} />
+                  </a>
+                </h3>
+                <p>{r.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Split>
+      </div>
     </>
   );
 }

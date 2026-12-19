@@ -11,7 +11,12 @@ export const site = {
   name: "Dr. Tanzila Kehkashan",
   shortName: "Tanzila Kehkashan",
   initials: "TK",
-  url: "https://example.com", // ← replace with the real domain before deploying
+  // Social previews need the real address. Set NEXT_PUBLIC_SITE_URL, or Vercel provides it.
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ??
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : "https://example.com"),
   headline: "Computer Science Academic · AI Researcher · Founder, VLCMatrix Research Lab",
   subtitle:
     "Research in computer vision, natural language processing, explainable AI and data-efficient machine learning, with applications in healthcare, agriculture and cybersecurity.",
@@ -35,10 +40,7 @@ export const nav = [
   { href: "/about", label: "About" },
   { href: "/research", label: "Research" },
   { href: "/publications", label: "Publications" },
-  { href: "/lab", label: "Lab" },
   { href: "/teaching", label: "Teaching" },
-  { href: "/service", label: "Service" },
-  { href: "/resources", label: "Resources" },
   { href: "/contact", label: "Contact" },
 ];
 

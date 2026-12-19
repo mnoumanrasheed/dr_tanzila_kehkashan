@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { PageHero, Split } from "@/components/Ui";
-import { keywords, researchAreas } from "@/data/profile";
+import { keywords, lab, researchAreas } from "@/data/profile";
 
 export const metadata: Metadata = { title: "Research" };
 
 export default function Page() {
   return (
     <>
-      <PageHero image="research" title="Accurate, interpretable and efficient AI" text="From clinical imaging to crop disease and cybersecurity." />
-      <Split title="Six directions of work" href="/publications" cta="See the publications">
+      <PageHero image="research" title="Research" text="Research areas and the VLCMatrix Research Lab." />
+      <Split title="Research areas" href="/publications" cta="See the publications">
         <ul className="index">
           {researchAreas.map((a) => (
             <li key={a.tag}>
@@ -18,7 +18,24 @@ export default function Page() {
           ))}
         </ul>
       </Split>
-      <Split soft title="Topics">
+      <div id="lab">
+        <Split soft title={lab.name} text={lab.full}>
+          <p className="statement">{lab.description}</p>
+          <ul className="index">
+            {lab.pillars.map((p) => (
+              <li key={p.title}>
+                <h3>{p.title}</h3>
+                <p>{p.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className="note">{lab.collaboration}</p>
+          <p className="actions">
+            <a className="btn btn--dark" href={lab.url} target="_blank" rel="noopener noreferrer">VLCMatrix on LinkedIn</a>
+          </p>
+        </Split>
+      </div>
+      <Split title="Topics">
         <ul className="columns">
           {keywords.map((k) => (
             <li key={k}>{k}</li>

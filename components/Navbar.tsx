@@ -37,18 +37,11 @@ export function Navbar() {
 
   useEffect(() => setOpen(false), [path]);
 
-  useEffect(() => {
-    document.body.style.overflow = open ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
   return (
-    <header className={`nav ${scrolled || open ? "is-solid" : ""}`}>
-      <div className="container nav__row">
+    <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
+      <div className="container nav__bar">
         <Link href="/" className="brand" onClick={() => setOpen(false)}>
-          <Logo size={38} />
+          <Logo size={50} />
           <span className="brand__name">{site.name}</span>
         </Link>
 
@@ -57,7 +50,7 @@ export function Navbar() {
             <Link
               key={n.href}
               href={n.href}
-              className="nav__link"
+              className={`nav__link ${n.href === "/contact" ? "nav__link--cta" : ""}`}
               aria-current={path === n.href ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
