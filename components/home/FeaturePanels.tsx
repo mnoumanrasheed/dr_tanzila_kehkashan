@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { Photo } from "@/components/ui/Photo";
 import { ArrowRight } from "@/components/ui/Icons";
 import { courses, repos, service, supervision, training } from "@/data/profile";
 
@@ -14,7 +14,7 @@ export function FeaturePanels() {
     <section className="panels">
       {features.map((f) => (
         <Link key={f.href} href={f.href} className="panel">
-          <Image src={`/images/photos/${f.image}.jpg`} alt="" fill sizes="(max-width: 860px) 100vw, 60vw" />
+          <Photo src={`/images/photos/${f.image}.jpg`} sizes="(max-width: 860px) 100vw, 60vw" />
           <div>
             <h2>{f.title}</h2>
             <p>{f.text}</p>

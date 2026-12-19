@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { Journey } from "@/components/timeline/Journey";
 import { Parallax } from "@/components/motion/Parallax";
 import { Reveal } from "@/components/motion/Reveal";
@@ -19,7 +19,7 @@ export default function Page() {
         <Reveal className="container bio">
           <div className="bio__media">
             {site.photo ? (
-              <Image src={site.photo} alt={site.name} fill sizes="(max-width: 860px) 100vw, 45vw" />
+              <Photo src={site.photo} alt={site.name} sizes="(max-width: 860px) 100vw, 45vw" />
             ) : (
               <Parallax src="/images/photos/publications.jpg" sizes="(max-width: 860px) 100vw, 45vw" />
             )}

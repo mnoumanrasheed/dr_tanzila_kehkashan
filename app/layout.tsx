@@ -3,13 +3,14 @@ import "@fontsource-variable/inter";
 import "@fontsource-variable/fraunces";
 import "./globals.css";
 import { Footer } from "@/components/layout/Footer";
+import { Loader } from "@/components/layout/Loader";
 import { Navbar } from "@/components/layout/Navbar";
 import { links, site } from "@/data/profile";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — AI Researcher & Computer Science Academic`,
+    default: `${site.name} | AI Researcher & Computer Science Academic`,
     template: `%s · ${site.name}`,
   },
   description: site.subtitle,
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   authors: [{ name: site.name }],
   openGraph: {
     type: "profile",
-    title: `${site.name} — AI Researcher & Computer Science Academic`,
+    title: `${site.name} | AI Researcher & Computer Science Academic`,
     description: site.subtitle,
     siteName: site.name,
   },
@@ -69,6 +70,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <a href="#content" className="skip">
           Skip to content
         </a>
+        <Loader />
+        <noscript>
+          <style>{`.loader{display:none}`}</style>
+        </noscript>
         <Navbar />
         <main>{children}</main>
         <Footer />

@@ -1,4 +1,4 @@
-/* ───────────── Sections ───────────── */
+/* Sections */
 .section { padding-block: clamp(64px, 9vw, 120px); }
 .section--soft { background: var(--soft); }
 .split { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: clamp(32px, 7vw, 110px); }

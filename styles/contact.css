@@ -1,4 +1,4 @@
-/* ───────────── Home call to action ───────────── */
+/* Home call to action */
 .cta { position: relative; isolation: isolate; overflow: hidden; color: #fff; background: #0a1022; padding-block: clamp(72px, 10vw, 130px); border-top: 1px solid #c9a06a; }
 .cta::before, .cta::after { content: ""; position: absolute; z-index: -1; width: 60vmax; height: 60vmax; border-radius: 50%; animation: drift 16s ease-in-out infinite alternate; }
 .cta::before { top: -36vmax; left: -18vmax; background: radial-gradient(closest-side, rgba(90, 125, 220, 0.28), transparent); }
@@ -17,7 +17,7 @@
 .cta li svg { flex: none; color: #c9a06a; transition: transform 0.35s; }
 .cta li a:hover svg { transform: translateX(6px); }
 
-/* ───────────── Contact page ───────────── */
+/* Contact page */
 #form { scroll-margin-top: 60px; }
 .reach { display: grid; grid-template-columns: 0.75fr 1.25fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
 .reach .lead { margin-top: 18px; }

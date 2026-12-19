@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import Image from "next/image";
+import { Photo } from "@/components/ui/Photo";
 import { useState } from "react";
 import { ease } from "@/components/motion/ease";
 import { researchAreas } from "@/data/profile";
@@ -30,11 +30,11 @@ export function ResearchExplorer() {
         ))}
       </ul>
       <div className="explorer__media">
-        <AnimatePresence initial={false}>
-          <motion.div key={i} className="explorer__img" initial={{ opacity: 0, scale: 1.12 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.9, ease }}>
-            <Image src={`/images/research/${areaImages[i]}.jpg`} alt="" fill sizes="(max-width: 860px) 100vw, 45vw" />
-          </motion.div>
-        </AnimatePresence>
+        {areaImages.map((name, n) => (
+          <div key={name} className={`explorer__img ${i === n ? "is-on" : ""}`}>
+            <Photo src={`/images/research/${name}.jpg`} sizes="(max-width: 860px) 100vw, 45vw" />
+          </div>
+        ))}
       </div>
     </div>
   );

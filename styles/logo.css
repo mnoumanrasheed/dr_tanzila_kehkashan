@@ -1,4 +1,4 @@
-/* ───────────── Logo colourways ───────────── */
+/* Logo colourways */
 .logo { display: inline-block; flex: none; }
 .logo img { display: block; width: 100%; height: 100%; }
 .logo .logo__light, [data-theme="dark"] .logo .logo__dark { display: none; }

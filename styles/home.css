@@ -1,4 +1,4 @@
-/* ───────────── Home sections ───────────── */
+/* Home sections */
 .section--dark { --ink: #f2f0ea; --text: #a9b0c4; --line: #222a44; --accent: #e6c9a6; background: #0a1022; color: var(--ink); }
 .explorer { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: stretch; }
 .explorer li { border-top: 1px solid var(--line); }
@@ -8,7 +8,8 @@
 .explorer li p { overflow: hidden; color: var(--text); padding-left: 18px; max-width: 480px; }
 .explorer li p::after { content: ""; display: block; height: 22px; }
 .explorer__media { position: relative; min-height: 520px; overflow: hidden; }
-.explorer__img { position: absolute; inset: 0; }
+.explorer__img { position: absolute; inset: 0; opacity: 0; transform: scale(1.12); transition: opacity 0.8s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+.explorer__img.is-on { opacity: 1; transform: none; }
 .explorer__img img { object-fit: cover; }
 .pubhead { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: end; margin-bottom: 56px; }
 .pubhead .lead { margin-top: 16px; }

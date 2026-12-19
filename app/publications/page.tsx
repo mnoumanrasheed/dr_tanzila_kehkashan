@@ -13,7 +13,7 @@ export default function Page() {
           <Publications />
           <p className="note">
             Dates follow the university faculty list; the publisher’s year may differ for some entries. This is not a
-            complete lifetime bibliography — see Google Scholar and ORCID for the full record.
+            complete lifetime bibliography. See Google Scholar and ORCID for the full record.
           </p>
         </div>
       </section>

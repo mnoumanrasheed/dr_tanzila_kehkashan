@@ -4,6 +4,8 @@ const nextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   agentRules: false,
+  // keep resized photos cached instead of rebuilding them
+  images: { minimumCacheTTL: 31536000 },
   // Pages that were merged into others keep working.
   async redirects() {
     return [

@@ -1,4 +1,4 @@
-/* ───────────── Biography, panels, contact ───────────── */
+/* Biography, panels, contact */
 .bio { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
 .bio__media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; }
 .bio__media > img { width: 100%; height: 100%; object-fit: cover; }

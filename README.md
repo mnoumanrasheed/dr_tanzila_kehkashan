@@ -1,4 +1,4 @@
-# Dr. Tanzila Kehkashan — Portfolio
+# Dr. Tanzila Kehkashan | Portfolio
 
 Editorial portfolio site built with **Next.js (App Router) + TypeScript**. Pages: Home, About (with academic service), Research (with the lab), Publications, Teaching (with GitHub material), Contact. Light and dark themes.
 

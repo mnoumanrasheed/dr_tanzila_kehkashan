@@ -1,4 +1,4 @@
-/* ───────────── Footer ───────────── */
+/* Footer */
 .footer { border-top: 1px solid var(--line); padding: 64px 0 32px; font-size: 14px; color: var(--text); }
 .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
 .footer p { margin-top: 16px; max-width: 280px; }

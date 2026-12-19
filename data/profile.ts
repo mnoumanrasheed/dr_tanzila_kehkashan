@@ -1,10 +1,8 @@
 /**
- * ──────────────────────────────────────────────────────────────────────────
  *  ALL WEBSITE CONTENT LIVES HERE.
  *  Source: "Research profile / source-verified portfolio content" dossier
  *  (09 Oct 2026). Items that the dossier flags as unverified are kept
  *  conservative on purpose (no designation, no service dates, no totals).
- * ──────────────────────────────────────────────────────────────────────────
  */
 
 export const site = {
@@ -107,24 +105,24 @@ export const researchAreas = [
 export const timeline = [
   { period: "2024", title: "PhD, Universiti Teknologi Malaysia", sub: "Malaysia" },
   {
-    period: "2012 – Present",
+    period: "2012 to Present",
     title: "Faculty, University of Lahore",
     sub: "Computer Science and IT, Sargodha campus",
   },
   {
-    period: "2007 – 2012",
+    period: "2007 to 2012",
     title: "Head of Department",
     sub: "Govt. I. D. Janjua College for Women, Lalamusa, Punjab",
   },
   { period: "2006", title: "MSCS, University of Central Punjab", sub: "Pakistan" },
   {
-    period: "2002 – 2006",
+    period: "2002 to 2006",
     title: "Software Developer / Database Designer",
     sub: "Updated Soft, Pakistan",
   },
 ];
 
-/* ─────────────────────────  PUBLICATIONS  ───────────────────────── */
+/* PUBLICATIONS */
 
 export type Publication = {
   id: string;
@@ -309,7 +307,7 @@ export const publications: Publication[] = [
     title: "CADSNet: Cross-Aligned Dual-Stream Network for Building Damage Assessment Using Disaster Satellite Imagery",
     venue: "ICCA 2025",
     kind: "conference",
-    doi: null, // university DOI field is missing its "10.1109/" prefix – verify with IEEE
+    doi: null, // university DOI field is missing its "10.1109/" prefix, verify with IEEE
     status: "listed",
   },
   {
@@ -323,7 +321,7 @@ export const publications: Publication[] = [
   },
 ];
 
-/* ─────────────────────────  LAB  ───────────────────────── */
+/* LAB */
 
 export const lab = {
   name: "VLCMatrix",
@@ -340,7 +338,7 @@ export const lab = {
   url: "https://www.linkedin.com/company/vlcmatrix-lab",
 };
 
-/* ─────────────────────────  TEACHING  ───────────────────────── */
+/* TEACHING */
 
 export const courses = {
   Graduate: [
@@ -379,24 +377,24 @@ export const courses = {
 };
 
 export const supervision = [
-  { name: "Fatima Laraib", years: "2022–2024" },
-  { name: "Wajeeha Zafar", years: "2022–2024" },
-  { name: "Moeed Shahid", years: "2019–2024" },
-  { name: "Syed Saleh Haider", years: "2021–2023" },
-  { name: "Sufyan Maqsood", years: "2020–2022" },
-  { name: "Hamza Mehmood", years: "" }, // source interval is reversed – omitted until confirmed
-  { name: "Muhammad Zubair Choudhary", years: "2018–2020" },
-  { name: "Shazia Parveen", years: "2018–2020" },
-  { name: "Muqaddas Amir", years: "2017–2019" },
-  { name: "Sarmad Zaid Abdullah", years: "2020–2022" },
-  { name: "Faizan Ilahi", years: "2019–2021" },
-  { name: "Ayesha Mumtaz", years: "2018–2020" },
-  { name: "Aqsa Mehmood", years: "2018–2020" },
-  { name: "Maham Zulfiqar", years: "2018–2020" },
-  { name: "Muhammad Anees Shahid", years: "2018–2020" },
+  { name: "Fatima Laraib", years: "2022 to 2024" },
+  { name: "Wajeeha Zafar", years: "2022 to 2024" },
+  { name: "Moeed Shahid", years: "2019 to 2024" },
+  { name: "Syed Saleh Haider", years: "2021 to 2023" },
+  { name: "Sufyan Maqsood", years: "2020 to 2022" },
+  { name: "Hamza Mehmood", years: "" }, // source interval is reversed, omitted until confirmed
+  { name: "Muhammad Zubair Choudhary", years: "2018 to 2020" },
+  { name: "Shazia Parveen", years: "2018 to 2020" },
+  { name: "Muqaddas Amir", years: "2017 to 2019" },
+  { name: "Sarmad Zaid Abdullah", years: "2020 to 2022" },
+  { name: "Faizan Ilahi", years: "2019 to 2021" },
+  { name: "Ayesha Mumtaz", years: "2018 to 2020" },
+  { name: "Aqsa Mehmood", years: "2018 to 2020" },
+  { name: "Maham Zulfiqar", years: "2018 to 2020" },
+  { name: "Muhammad Anees Shahid", years: "2018 to 2020" },
 ];
 
-/** Titles only – the source dates are inconsistent, so none are displayed. */
+/** Titles only, the source dates are inconsistent, so none are displayed. */
 export const service = [
   "Departmental Coordinator, QEC",
   "Member, Departmental Research Committee",
@@ -411,7 +409,7 @@ export const service = [
   "Member, CS Course Allocation and Timetable Committee",
 ];
 
-/** Professional-development certificates (UTM, 2021) – not competitive awards. */
+/** Professional-development certificates (UTM, 2021), not competitive awards. */
 export const training = [
   "Analysing, Describing, and Interpreting Data (Qualitative Research)",
   "Cite It Right With EndNote",
@@ -427,7 +425,7 @@ export const training = [
   "International Co-Authorship and Publication Workshop",
 ];
 
-/* ─────────────────────────  GITHUB  ───────────────────────── */
+/* GITHUB */
 
 export const repos = [
   {

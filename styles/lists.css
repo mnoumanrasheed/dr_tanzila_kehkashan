@@ -1,4 +1,4 @@
-/* ───────────── Lists ───────────── */
+/* Lists */
 .index li, .pub, .columns li { border-top: 1px solid var(--line); }
 .index li { display: grid; grid-template-columns: 1fr 1.2fr; gap: 8px 32px; padding: 28px 0; }
 .index li p { color: var(--text); font-size: 15px; }

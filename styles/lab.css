@@ -1,4 +1,4 @@
-/* ───────────── Lab band ───────────── */
+/* Lab band */
 .band { padding-block: clamp(90px, 12vw, 160px); }
 .band h2 { font-size: clamp(38px, 5vw, 60px); }
 .band p { max-width: 580px; margin: 18px 0 30px; font-size: 17px; color: rgba(255, 255, 255, 0.88); }

@@ -1,4 +1,4 @@
-/* ───────────── Tokens ───────────── */
+/* Tokens */
 :root {
   --bg: #faf9f7;
   --soft: #f1efea;
@@ -22,7 +22,7 @@
   color-scheme: dark;
 }
 
-/* ───────────── Base ───────────── */
+/* Base */
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body {

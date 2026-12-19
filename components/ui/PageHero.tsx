@@ -1,5 +1,6 @@
-import Image from "next/image";
+
 import type { ReactNode } from "react";
+import { Photo } from "@/components/ui/Photo";
 
 /** Full-width photo with a dark wash, used at the top of every page. */
 export function PageHero({
@@ -15,7 +16,7 @@ export function PageHero({
 }) {
   return (
     <section className="hero" id="content">
-      <Image src={`/images/photos/${image}.jpg`} alt="" fill preload sizes="100vw" className="hero__img" />
+      <Photo src={`/images/photos/${image}.jpg`} preload fetchPriority="high" className="hero__img" />
       <div className="container hero__body hero__body--center">
         <h1>{title}</h1>
         <p className="hero__text">{text}</p>
