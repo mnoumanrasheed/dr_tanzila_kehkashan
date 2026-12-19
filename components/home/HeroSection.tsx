@@ -1,28 +1,38 @@
 import Link from "next/link";
+import { ArrowRight } from "@/components/ui/Icons";
 import { site } from "@/data/profile";
-import { Globe } from "./Globe";
+import { Waves } from "./Waves";
 
 export function HeroSection() {
+  const [title, ...names] = site.name.split(" "); // "Dr." + first and last name
+  const last = names.pop();
+
   return (
     <section className="hero hero--home" id="content">
-      <Globe />
+      <Waves />
       <div className="container hero__body">
+        <p className="hero__place">{site.affiliation}</p>
         <h1>
-          <span><i>Dr. Tanzila</i></span>
-          <span><i>Kehkashan</i></span>
+          <span>
+            <i>
+              {title} {names.join(" ")} <em>{last}</em>
+            </i>
+          </span>
         </h1>
-        <p className="hero__role">{site.headline}</p>
+        <ul className="hero__roles">
+          {site.headline.split(" · ").map((role) => (
+            <li key={role}>{role}</li>
+          ))}
+        </ul>
         <p className="hero__text">{site.subtitle}</p>
         <div className="actions">
-          <Link href="/publications" className="btn btn--light">Read the publications</Link>
+          <Link href="/publications" className="btn btn--gold">
+            Read the publications <ArrowRight />
+          </Link>
           <Link href="/about" className="btn btn--line">Biography</Link>
         </div>
       </div>
-      <dl className="container hero__facts">
-        <div><dt>Affiliation</dt><dd>{site.affiliation}</dd></div>
-        <div><dt>Doctorate</dt><dd>Universiti Teknologi Malaysia</dd></div>
-        <div><dt>Collaborations</dt><dd>Malaysia, Qatar, Jordan, Saudi Arabia</dd></div>
-      </dl>
+      <span className="hero__cue" aria-hidden />
     </section>
   );
 }

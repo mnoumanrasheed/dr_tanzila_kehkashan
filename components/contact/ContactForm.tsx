@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { links, site } from "@/data/profile";
+import { topics } from "./topics";
 
-const topics = ["Research collaboration", "Student mentoring", "Academic enquiry"];
 const linkedin = links.find((l) => l.short === "LinkedIn")!.url;
 
 /**
@@ -11,8 +11,15 @@ const linkedin = links.find((l) => l.short === "LinkedIn")!.url;
  * Until the address is approved for publishing, the message is copied and LinkedIn opens.
  */
 export function ContactForm() {
-  const [topic, setTopic] = useState(topics[0]);
+  const [topic, setTopic] = useState(topics[0].label);
   const [status, setStatus] = useState("");
+
+  // a topic chosen on the home page arrives in the address: /contact?topic=mentoring
+  useEffect(() => {
+    const id = new URLSearchParams(window.location.search).get("topic");
+    const chosen = topics.find((t) => t.id === id);
+    if (chosen) setTopic(chosen.label);
+  }, []);
 
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -37,10 +44,10 @@ export function ContactForm() {
     <form className="form" onSubmit={submit}>
       <fieldset>
         <legend>What is it about?</legend>
-        {topics.map((t) => (
-          <label key={t}>
-            <input type="radio" name="topic" checked={topic === t} onChange={() => setTopic(t)} />
-            <span>{t}</span>
+        {topics.map(({ id, label }) => (
+          <label key={id}>
+            <input type="radio" name="topic" checked={topic === label} onChange={() => setTopic(label)} />
+            <span>{label}</span>
           </label>
         ))}
       </fieldset>

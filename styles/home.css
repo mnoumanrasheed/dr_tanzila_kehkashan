@@ -1,7 +1,4 @@
 /* ───────────── Home sections ───────────── */
-.scrolltext { font: 400 clamp(30px, 4.6vw, 62px)/1.22 var(--serif); letter-spacing: -0.02em; max-width: 1000px; }
-.intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line); }
-.intro .lead { max-width: 640px; }
 .section--dark { --ink: #f2f0ea; --text: #a9b0c4; --line: #222a44; --accent: #e6c9a6; background: #0a1022; color: var(--ink); }
 .explorer { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: stretch; }
 .explorer li { border-top: 1px solid var(--line); }
@@ -43,4 +40,37 @@
   .explorer, .pubhead, .band__pillars { grid-template-columns: 1fr; }
   .explorer__media { min-height: 260px; order: -1; }
   .chart__bars { gap: 6px; }
+}
+
+
+/* research focus */
+.focus__head { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: end; margin-bottom: clamp(40px, 6vw, 72px); }
+.focus__head p { color: var(--text); font-size: 17px; line-height: 1.85; }
+.focus { border-top: 2px solid var(--ink); }
+.focus li { border-bottom: 1px solid var(--line); }
+.focus a {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.4fr) minmax(0, 0.9fr) 24px;
+  gap: 32px;
+  align-items: center;
+  padding: 30px 20px;
+  transition: color 0.45s;
+}
+.focus a::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #0f1a36; transform: scaleY(0); transform-origin: bottom; transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1); }
+.focus h3 { font-size: clamp(22px, 2.4vw, 32px); }
+.focus p { font-size: 15px; line-height: 1.6; color: var(--text); transition: color 0.45s; }
+.focus span { font-size: 13px; color: var(--accent); transition: color 0.45s; }
+.focus svg { transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+.focus a:hover, .focus a:focus-visible { color: #fff; }
+.focus a:hover::before, .focus a:focus-visible::before { transform: scaleY(1); }
+.focus a:hover p, .focus a:focus-visible p { color: rgba(255, 255, 255, 0.82); }
+.focus a:hover span, .focus a:focus-visible span { color: #e6c9a6; }
+.focus a:hover svg { transform: translate(4px, -4px); }
+@media (max-width: 860px) {
+  .focus__head { grid-template-columns: 1fr; }
+  .focus a { grid-template-columns: minmax(0, 1fr) 24px; gap: 8px 16px; padding: 24px 8px; }
+  .focus a p, .focus a span { grid-column: 1; }
+  .focus a svg { grid-column: 2; grid-row: 1; }
 }

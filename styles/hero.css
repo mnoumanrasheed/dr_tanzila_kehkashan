@@ -17,25 +17,60 @@
 .hero__cue { position: absolute; left: 50%; bottom: 0; width: 1px; height: 72px; background: linear-gradient(transparent, #e6c9a6); transform-origin: top; animation: cue 2.4s ease-in-out infinite; }
 @keyframes cue { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); } 100% { transform: scaleY(1); opacity: 0; } }
 
-.hero--home { flex-direction: column; align-items: stretch; justify-content: center; padding: 82px 0 0; background: radial-gradient(ellipse 70% 80% at 72% 50%, #142048, #090f24 55%, #04060e); }
-.hero--home::after { display: none; }
-.hero--home .hero__body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; pointer-events: none; }
-.hero--home .hero__body a { pointer-events: auto; }
-.hero--home h1 { font-size: clamp(48px, 6.6vw, 98px); line-height: 1; letter-spacing: -0.035em; animation: none; }
-.hero--home h1 span { display: block; overflow: hidden; padding: 0 0.12em 0.1em 0; margin-bottom: -0.06em; }
+.hero--home {
+  height: auto;
+  min-height: 100vh;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 108px 0 17vh;
+  background: radial-gradient(ellipse 80% 70% at 50% 32%, #16244e, #090f24 60%, #04060e);
+}
+/* two soft lights that drift very slowly */
+.hero--home::before, .hero--home::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  width: 70vmax;
+  height: 70vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+.hero--home::before { top: -34vmax; left: -22vmax; background: radial-gradient(closest-side, rgba(90, 125, 220, 0.24), transparent); }
+.hero--home::after { inset: auto -26vmax -30vmax auto; background: radial-gradient(closest-side, rgba(201, 160, 106, 0.2), transparent); animation-delay: -9s; }
+@keyframes drift { to { transform: translate(8vmax, 5vmax) scale(1.15); } }
+.hero--home .hero__body { display: flex; flex-direction: column; align-items: center; }
+.hero__place { display: flex; align-items: center; justify-content: center; gap: 14px; font-size: 12px; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(255, 255, 255, 0.66); }
+.hero__place::before, .hero__place::after { content: ""; flex: none; width: 36px; height: 1px; background: linear-gradient(90deg, transparent, #c9a06a); }
+.hero__place::after { transform: scaleX(-1); }
+.hero--home h1 { max-width: none; margin-top: 22px; font-size: clamp(42px, 6.4vw, 94px); line-height: 1.08; letter-spacing: -0.03em; animation: none; }
+.hero--home h1 span { display: block; overflow: hidden; padding: 0 0.1em 0.12em; }
 .hero--home h1 i { display: block; font-style: normal; animation: lift 1.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
-.hero--home h1 span + span i { font-style: italic; color: #e6c9a6; animation-delay: 0.14s; }
-.hero--home .hero__role { font: 400 clamp(17px, 1.7vw, 21px)/1.5 var(--serif); margin-top: 22px; max-width: 500px; }
-.hero--home .hero__text { font-size: 15px; margin-top: 12px; max-width: 460px; color: rgba(255, 255, 255, 0.64); }
-.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; cursor: grab; touch-action: pan-y; animation: fade 2s ease both; }
-.hero__canvas:active { cursor: grabbing; }
-.hero__facts { width: min(1160px, 100% - 48px); display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 32px; padding: 22px 0 28px; border-top: 1px solid rgba(255, 255, 255, 0.16); pointer-events: none; }
-.hero__facts dt { font-size: 12px; color: rgba(255, 255, 255, 0.5); }
-.hero__facts dd { font: 17px/1.4 var(--serif); margin-top: 4px; }
-@media (max-width: 900px) {
-  .hero--home { justify-content: flex-end; min-height: 720px; }
-  .hero--home .hero__body { justify-content: flex-end; padding-bottom: 40px; }
-  .hero--home .hero__text, .hero__facts { display: none; }
+.hero--home h1 em { font-style: italic; background: linear-gradient(100deg, #c9a06a 20%, #fbe6c4 45%, #c9a06a 70%); background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; padding-right: 0.06em; animation: shine 7s ease-in-out infinite alternate; }
+@keyframes shine { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.hero__roles { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 18px; margin-top: 16px; font: 400 clamp(16px, 1.7vw, 21px)/1.5 var(--serif); }
+.hero__roles li { display: flex; align-items: center; gap: 18px; }
+.hero__roles li + li::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #c9a06a; }
+.hero--home .hero__text { margin-top: 18px; font-size: 16px; max-width: 600px; color: rgba(255, 255, 255, 0.7); text-wrap: balance; }
+.hero--home .actions { justify-content: center; margin-top: 34px; }
+.hero--home .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 15px 30px; }
+.btn--gold { background: linear-gradient(120deg, #c9a06a, #ecd3a8); color: #0a1022; font-weight: 600; transition: box-shadow 0.35s, transform 0.35s; }
+.btn--gold:hover { box-shadow: 0 16px 36px -14px rgba(236, 211, 168, 0.65); transform: translateY(-2px); }
+.btn--gold svg { transition: transform 0.35s; }
+.btn--gold:hover svg { transform: translateX(4px); }
+.hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; animation: fade 2s ease both; -webkit-mask-image: linear-gradient(180deg, transparent 64%, #000 86%); mask-image: linear-gradient(180deg, transparent 64%, #000 86%); }
+@media (max-width: 600px) {
+  .hero--home { padding: 104px 0 19vh; }
+  .hero__place { font-size: 10px; letter-spacing: 0.16em; gap: 8px; }
+  .hero__place::before, .hero__place::after { width: 18px; }
+  .hero__roles { flex-direction: column; gap: 2px; }
+  .hero__roles li + li::before { display: none; }
+  .hero--home .hero__text { font-size: 14.5px; }
+  .hero--home .actions { flex-direction: column; width: 100%; max-width: 300px; margin-top: 28px; }
+  .hero__cue { display: none; }
 }
 @keyframes settle { from { transform: scale(1.14); } }
 @keyframes rise { from { opacity: 0; transform: translateY(30px); } }
