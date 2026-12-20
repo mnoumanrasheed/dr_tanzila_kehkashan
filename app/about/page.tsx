@@ -8,7 +8,7 @@ import { Split } from "@/components/ui/Split";
 import { TextLink } from "@/components/ui/TextLink";
 import { about, service, site, training } from "@/data/profile";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = { title: "About", ...(site.url ? { alternates: { canonical: `${site.url}/about` } } : {}) };
 
 export default function Page() {
   return (
@@ -21,7 +21,10 @@ export default function Page() {
             {site.photo ? (
               <Photo src={site.photo} alt={site.name} sizes="(max-width: 860px) 100vw, 45vw" />
             ) : (
-              <Parallax src="/images/photos/publications.jpg" sizes="(max-width: 860px) 100vw, 45vw" />
+              <>
+                <Parallax src="/images/photos/publications.jpg" alt="Illustrative stock photograph; not a portrait of Dr. Kehkashan" sizes="(max-width: 860px) 100vw, 45vw" />
+                <span className="bio__caption">Illustrative image, not a faculty portrait</span>
+              </>
             )}
           </div>
           <div>

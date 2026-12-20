@@ -27,15 +27,19 @@ export function ContactForm() {
     const body = `${data.get("message")}\n\n${data.get("name")}\n${data.get("email")}`;
     if (site.showEmail) {
       window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(body)}`;
-      setStatus("Your email app is opening with the message.");
+      setStatus("Your email app is opening with a draft. Send it there to complete your message.");
       return;
     }
     const tab = window.open(linkedin, "_blank", "noopener,noreferrer");
     try {
       await navigator.clipboard.writeText(`${topic}\n\n${body}`);
-      setStatus("Message copied. Paste it into a LinkedIn message to send it.");
+      setStatus(tab
+        ? "Message copied. LinkedIn opened; paste and send it there. Nothing was submitted by this form."
+        : "Message copied. Open LinkedIn from the link above, then paste and send it there. Nothing was submitted by this form.");
     } catch {
-      setStatus("Copy your message, then send it on LinkedIn.");
+      setStatus(tab
+        ? "LinkedIn opened, but copying failed. Copy your message from this form, then paste and send it there. Nothing was submitted."
+        : "Copying failed and LinkedIn could not open. Copy your message from this form and use the LinkedIn link above. Nothing was submitted.");
     }
     tab?.focus();
   };

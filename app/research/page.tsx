@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { Split } from "@/components/ui/Split";
-import { keywords, lab, researchAreas } from "@/data/profile";
+import { keywords, lab, researchAreas, site } from "@/data/profile";
 
-export const metadata: Metadata = { title: "Research" };
+export const metadata: Metadata = { title: "Research", ...(site.url ? { alternates: { canonical: `${site.url}/research` } } : {}) };
 
 export default function Page() {
   return (

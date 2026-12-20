@@ -5,7 +5,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { ArrowRight, ArrowUpRight } from "@/components/ui/Icons";
 import { links, site } from "@/data/profile";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = { title: "Contact", ...(site.url ? { alternates: { canonical: `${site.url}/contact` } } : {}) };
 
 const linkedin = links.find((l) => l.short === "LinkedIn")!.url;
 
@@ -23,7 +23,7 @@ export default function Page() {
               </i>
             </span>
           </h1>
-          <p className="hero__text">Open to research collaboration, student mentoring and academic enquiries.</p>
+          <p className="hero__text">For research-related, student mentoring and academic enquiries, explore the profiles and contact options below.</p>
           <div className="actions">
             <a href="#form" className="btn btn--gold">
               Write a message <ArrowRight />
@@ -39,8 +39,8 @@ export default function Page() {
       <section className="section section--soft" id="form">
         <Reveal className="container reach">
           <div>
-            <h2>Send a message</h2>
-            <p className="lead">Choose a subject and write a few lines about what you have in mind.</p>
+            <h2>Prepare a message</h2>
+            <p className="lead">Choose a subject and write a few lines. The form copies your message and opens LinkedIn for you to send it.</p>
             <address>
               {site.department}
               <br />

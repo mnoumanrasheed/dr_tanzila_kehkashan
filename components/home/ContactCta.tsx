@@ -11,7 +11,7 @@ export function ContactCta() {
           <h2>
             Let’s talk about <em>research</em>
           </h2>
-          <p>Open to research collaboration, student mentoring and academic enquiries.</p>
+          <p>For research-related, student mentoring and academic enquiries, explore the profiles and contact options below.</p>
           <Link href="/contact" className="btn btn--gold">
             Get in touch <ArrowRight />
           </Link>

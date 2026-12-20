@@ -8,7 +8,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { links, site } from "@/data/profile";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  ...(site.url ? { metadataBase: new URL(site.url) } : {}),
   title: {
     default: `${site.name} | AI Researcher & Computer Science Academic`,
     template: `%s · ${site.name}`,
@@ -24,6 +24,7 @@ export const metadata: Metadata = {
     "University of Lahore",
   ],
   authors: [{ name: site.name }],
+  ...(site.url ? { alternates: { canonical: site.url } } : {}),
   openGraph: {
     type: "profile",
     title: `${site.name} | AI Researcher & Computer Science Academic`,
@@ -31,7 +32,7 @@ export const metadata: Metadata = {
     siteName: site.name,
   },
   twitter: { card: "summary_large_image", title: site.name, description: site.subtitle },
-  robots: { index: true, follow: true },
+  robots: { index: Boolean(site.url), follow: Boolean(site.url) },
 };
 
 export const viewport: Viewport = {

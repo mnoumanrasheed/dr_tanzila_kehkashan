@@ -9,12 +9,12 @@ export const site = {
   name: "Dr. Tanzila Kehkashan",
   shortName: "Tanzila Kehkashan",
   initials: "TK",
-  // Social previews need the real address. Set NEXT_PUBLIC_SITE_URL, or Vercel provides it.
+  // Public metadata needs a verified deployed origin; omit it when none is configured.
   url:
     process.env.NEXT_PUBLIC_SITE_URL ??
     (process.env.VERCEL_PROJECT_PRODUCTION_URL
       ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-      : "https://example.com"),
+      : null),
   headline: "Computer Science Academic · AI Researcher · Founder, VLCMatrix Research Lab",
   subtitle:
     "Research in computer vision, natural language processing, explainable AI and data-efficient machine learning, with applications in healthcare, agriculture and cybersecurity.",
@@ -269,10 +269,10 @@ export const publications: Publication[] = [
     id: "sa-net",
     year: 2026,
     title: "SA-NET: A Self-attention Approach for Early and Accurate Skin Cancer Diagnosis Toward Intelligent Dermatology",
-    venue: "Conference paper · venue to be confirmed",
+    venue: "Software Engineering of Emerging Technologies",
     kind: "conference",
-    doi: null,
-    status: "listed",
+    doi: "10.1007/978-3-032-39763-8_19",
+    status: "doi",
   },
   {
     id: "surface-crack",
@@ -307,8 +307,8 @@ export const publications: Publication[] = [
     title: "CADSNet: Cross-Aligned Dual-Stream Network for Building Damage Assessment Using Disaster Satellite Imagery",
     venue: "ICCA 2025",
     kind: "conference",
-    doi: null, // university DOI field is missing its "10.1109/" prefix, verify with IEEE
-    status: "listed",
+    doi: "10.1109/ICCA66035.2025.11430890",
+    status: "doi",
   },
   {
     id: "transparency-cloud",
